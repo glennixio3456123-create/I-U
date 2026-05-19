@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Jessa ❤️ — My Everything</title>
+    <meta name="description" content="A special place made just for Nery — my love, my everything.">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div id="petals-container"></div>
+    <div class="hearts-bg" id="hearts-bg"></div>
+    <div class="video-container">
+        <video autoplay muted loop playsinline id="bg-video">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-red-rose-petals-falling-2402-large.mp4"
+                type="video/mp4">
+        </video>
+        <div class="overlay"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <a href="index.html" class="nav-brand">For Jessa ❤️</a>
+        <div class="nav-controls">
+            <div class="theme-toggle" onclick="toggleTheme()" title="Toggle dark/light mode">
+                <span class="theme-toggle-icon" id="toggle-moon">🌙</span>
+                <div class="toggle-track"><div class="toggle-thumb"></div></div>
+                <span class="theme-toggle-icon" id="toggle-sun">☀️</span>
+            </div>
+            <div class="music-control" onclick="toggleMusic()" id="music-btn">
+                <svg id="music-heart" class="music-heart" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span id="music-text">Play Music</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Background music (royalty-free) -->
+    <audio id="romantic-audio" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Main Content -->
+    <main class="page-wrapper">
+        <div class="glass-card" style="animation-delay:0.1s">
+            <h1 class="glow-text">Jessa</h1>
+            <p class="subtitle">My Everything 🌹</p>
+
+            <div class="divider"></div>
+
+            <div class="counter-container">
+                <p class="counter-label">Time spent loving you</p>
+                <div id="love-counter">
+                    <div class="counter-block">
+                        <span class="counter-num" id="days">00</span>
+                        <span class="counter-unit">days</span>
+                    </div>
+                    <span class="counter-sep">:</span>
+                    <div class="counter-block">
+                        <span class="counter-num" id="hours">00</span>
+                        <span class="counter-unit">hrs</span>
+                    </div>
+                    <span class="counter-sep">:</span>
+                    <div class="counter-block">
+                        <span class="counter-num" id="mins">00</span>
+                        <span class="counter-unit">min</span>
+                    </div>
+                    <span class="counter-sep">:</span>
+                    <div class="counter-block">
+                        <span class="counter-num" id="secs">00</span>
+                        <span class="counter-unit">sec</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <p class="main-caption">"In a world full of people, my eyes will always search for you."</p>
+
+            <button class="primary-btn" onclick="revealNote()" id="open-letter-btn">Open My Letter 💌</button>
+
+            <div id="secret-note" class="hidden-note">
+                <p>My dearest Jessa,</p>
+                <p>Every single day since we started talking, you have become the most beautiful part of my life. Your
+                    smile, your laugh, the way you see the world — everything about you makes my heart full. 🌹</p>
+                <p>I made this little place on the internet just for you, because you deserve to feel loved every single
+                    day — not just on special occasions.</p>
+                <span class="signature">— Forever Yours, Glenn 💕</span>
+            </div>
+
+            <div class="divider" style="margin-top:1.5rem"></div>
+
+            <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:0.5rem">
+                <a href="photos.html" class="secondary-btn"> Photos</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

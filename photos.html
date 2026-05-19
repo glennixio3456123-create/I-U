@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photos Together 📸 — For Jessa</title>
+    <meta name="description" content="Our precious memories captured together.">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .add-photo-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border: none;
+            padding: 10px 24px;
+            color: white;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .add-photo-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 1.5rem 0;
+        }
+
+        .photo-card {
+            border-radius: 18px;
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 1;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            background: var(--glass-light);
+        }
+
+        .photo-card:hover {
+            transform: scale(1.04) rotate(1deg);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+            padding: 1.2rem 0.8rem 0.6rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--gold);
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .photo-card:hover .photo-label {
+            transform: translateY(0);
+        }
+
+        .upload-note {
+            background: rgba(201, 24, 74, 0.08);
+            border: 1px dashed rgba(201, 24, 74, 0.3);
+            border-radius: 16px;
+            padding: 1.2rem;
+            font-size: 0.82rem;
+            line-height: 1.7;
+            opacity: 0.75;
+            margin: 1rem 0;
+            text-align: left;
+        }
+
+        .upload-note strong {
+            color: var(--gold);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 75vh;
+            object-fit: contain;
+            border-radius: 16px;
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
+            animation: lightboxIn 0.3s ease;
+        }
+
+        @keyframes lightboxIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .lightbox-caption {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--gold);
+            text-align: center;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+
+        .lightbox-close:hover {
+            opacity: 1;
+        }
+
+        #file-input {
+            display: none;
+        }
+
+        .upload-trigger {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            gap: 8px;
+            font-size: 0.8rem;
+            opacity: 0.5;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .upload-trigger:hover {
+            opacity: 0.9;
+        }
+
+        .upload-trigger-icon {
+            font-size: 2rem;
+        }
+
+        .add-card {
+            border: 2px dashed rgba(201, 24, 74, 0.4);
+            background: rgba(201, 24, 74, 0.05);
+        }
+
+        .add-card:hover {
+            border-color: var(--primary);
+            background: rgba(201, 24, 74, 0.12);
+            transform: scale(1.04) rotate(1deg);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div id="petals-container"></div>
+    <div class="hearts-bg" id="hearts-bg"></div>
+    <div class="video-container">
+        <video autoplay muted loop playsinline id="bg-video">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-red-rose-petals-falling-2402-large.mp4"
+                type="video/mp4">
+        </video>
+        <div class="overlay"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <a href="index.html" class="nav-brand">For Jessa ❤️</a>
+        <ul class="nav-links">
+        </ul>
+        <div class="music-control" onclick="toggleMusic()" id="music-btn">
+            <svg id="music-heart" class="music-heart" viewBox="0 0 24 24">
+                <path
+                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            <span id="music-text">Play Music</span>
+        </div>
+    </nav>
+
+    <audio id="romantic-audio" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Main Content -->
+    <main class="page-wrapper"
+        style="padding-top: calc(var(--nav-h) + 2rem); align-items:flex-start; justify-content:center;">
+        <div class="glass-card glass-card-full" style="padding:3rem 2rem;">
+            <h1 class="page-title">Photos Together </h1>
+            <p class="subtitle">Our precious moments & memories</p>
+            <div class="divider"></div>
+
+            <div class="upload-note">
+                💖 <strong>Every picture here holds a piece of my heart.</strong> These are the moments I never want to
+                forget — the ones that remind me how lucky I am to have you in my life. More photos to come
+                <strong>Love.🌹
+            </div>
+
+            <input type="file" id="file-input" accept="image/*" multiple onchange="handleFileUpload(event)">
+
+            <div class="photo-grid" id="photo-grid">
+                <!-- Sample placeholder photos -->
+                <div class="photo-card" onclick="openLightbox('img/3.png', '💕')">
+                    <img src="img/3.png" alt="Memory 1" loading="lazy">
+                </div>
+                <div class="photo-card" onclick="openLightbox('img/1.png', '🥰')">
+                    <img src="img/1.png" alt="Memory 2" loading="lazy">
+                </div>
+                <div class="photo-card" onclick="openLightbox('img/2.png', '💋')">
+                    <img src="img/2.png" alt="Memory 3" loading="lazy">
+                </div>
+
+                <!-- Add Photo Card -->
+                <div class="photo-card add-card" onclick="document.getElementById('file-input').click()">
+                    <div class="upload-trigger">
+                        <span class="upload-trigger-icon">📷</span>
+                        <span>Add Photo</span>
+                        <span style="font-size:0.7rem; opacity:0.6">Click to upload</span>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                style="text-align:center; margin-top:1.5rem; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+                <a href="index.html" class="secondary-btn">← Back to Home</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+        <img id="lightbox-img" src="" alt="Photo">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function openLightbox(src, caption) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption;
+            document.getElementById('lightbox').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function handleFileUpload(event) {
+            const files = event.target.files;
+            const grid = document.getElementById('photo-grid');
+            const addCard = grid.querySelector('.add-card');
+
+            Array.from(files).forEach((file, i) => {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const src = e.target.result;
+                    const caption = file.name.replace(/\.[^.]+$/, '') || 'Our memory 💕';
+
+                    const card = document.createElement('div');
+                    card.className = 'photo-card';
+                    card.onclick = () => openLightbox(src, caption);
+                    card.innerHTML = `
+                    <img src="${src}" alt="${caption}" loading="lazy">
+                    <div class="photo-label">${caption} 💕</div>
+                `;
+                    grid.insertBefore(card, addCard);
+                };
+                reader.readAsDataURL(file);
+            });
+
+            // reset input so same file can be re-selected
+            event.target.value = '';
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+</body>
+
+</html>
